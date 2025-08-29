@@ -1,0 +1,323 @@
+body {
+   margin: 0;
+   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+   background: radial-gradient(circle at center, #4a635d, #1f2624);
+   color: #fff;
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+ }
+ 
+ /* Container principal */
+ .game-container {
+   width: 100%;
+   max-width: 900px;
+   margin: auto;
+   text-align: center;
+ }
+ 
+ /* Status dos jogadores */
+ .status {
+   background: rgba(0, 0, 0, 0.6);
+   border: 2px solid #aaa;
+   border-radius: 10px;
+   padding: 8px 12px;
+   margin: 10px auto;
+   width: 150px;
+   box-shadow: 0 0 10px rgba(0,0,0,0.6);
+ }
+ 
+ .status p {
+   margin: 4px 0;
+   font-size: 14px;
+ }
+ 
+ /* Tabuleiro central */
+ .board {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 60px;
+   margin: 40px 0;
+ }
+ 
+ .board-slot {
+   width: 120px;
+   height: 160px;
+   border: 2px dashed rgba(255, 255, 255, 0.3);
+   border-radius: 12px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+ }
+ 
+ /* Deck */
+ .deck {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   margin: 20px 0;
+ }
+ 
+ /* Cartas */
+ .card {
+   width: 100px;
+   height: 140px;
+   background: linear-gradient(to bottom, #f5f5dc, #dcdcdc);
+   border: 2px solid #444;
+   border-radius: 12px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+   margin: 5px;
+   padding: 6px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   cursor: pointer;
+   transition: transform 0.2s, box-shadow 0.2s;
+ }
+ 
+ .card:hover {
+   transform: translateY(-6px) scale(1.05);
+   box-shadow: 0 6px 15px rgba(0,0,0,0.9);
+ }
+ 
+ .card h3 {
+   font-size: 12px;
+   font-weight: bold;
+   text-align: center;
+   margin: 0;
+   color: #222;
+ }
+ 
+ .card .stats {
+   display: flex;
+   justify-content: space-between;
+   font-size: 12px;
+   font-weight: bold;
+ }
+ 
+ .card .atk {
+   color: #c62828;
+ }
+ 
+ .card .hp {
+   color: #2e7d32;
+ }
+ 
+ /* Mensagem de vitória */
+ .winner {
+   font-size: 20px;
+   font-weight: bold;
+   padding: 10px 20px;
+   border-radius: 10px;
+   background: rgba(0,0,0,0.7);
+   box-shadow: 0 0 15px gold;
+   margin-top: 20px;
+ }
+ 
+ .card-back {
+   width: 100px;
+   height: 140px;
+   background: linear-gradient(135deg, #333, #666);
+   border: 2px solid #222;
+   border-radius: 12px;
+   margin: 5px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+ }
+ .end-turn-btn {
+  background: linear-gradient(to bottom, #ff9800, #e65100);
+  border: none;
+  padding: 10px 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  transition: transform 0.2s;
+}
+
+.end-turn-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to bottom, #ffa726, #ef6c00);
+}
+
+.card {
+   width: 120px;
+   height: 160px;
+   background: #fff;
+   border-radius: 10px;
+   padding: 5px;
+   text-align: center;
+   cursor: pointer;
+   transition: transform 0.3s;
+ }
+ 
+ .card img {
+   width: 100%;
+   height: auto;
+   border-radius: 8px;
+ }
+ 
+ .card.selected {
+   transform: scale(1.2);
+   box-shadow: 0 0 15px gold;
+ }
+ /* Caixa de habilidades no estilo RPG */
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #888;
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.skills button {
+  background: #f5f5dc;
+  border: 2px solid #333;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #111;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.skills button:hover {
+  background: #ddd;
+  transform: scale(1.05);
+  box-shadow: 0 0 5px #000;
+}
+
+.skills button:active {
+  background: #bbb;
+  transform: scale(0.98);
+}
+
+/* Log de combate */
+.combat-log {
+  background: rgba(0,0,0,0.6);
+  border: 2px solid #aaa;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 600px;
+  text-align: left;
+  height: 120px;
+  overflow-y: auto;
+  font-size: 13px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.combat-log h3 {
+  margin-top: 0;
+  font-size: 14px;
+  text-align: center;
+  color: gold;
+}
+
+.combat-log p {
+  margin: 2px 0;
+  line-height: 1.4;
+}/* Wrapper para dividir log e jogo */
+.game-wrapper {
+   display: flex;
+   justify-content: flex-start;
+   align-items: flex-start;
+   width: 100%;
+   min-height: 100vh;
+   padding: 20px;
+   gap: 20px;
+ }
+ 
+ /* Log de combate lateral */
+ .combat-log {
+   background: rgba(0, 0, 0, 0.6);
+   border: 2px solid #aaa;
+   border-radius: 10px;
+   padding: 4px;
+   height: 38vh;
+   width: 21vw;
+   overflow-y: auto;
+   font-size: 13px;
+   box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+   position: absolute;
+   left: 0;
+   top: 40%;
+ }
+ 
+ .combat-log h3 {
+   margin-top: 0;
+   font-size: 14px;
+   text-align: center;
+   color: gold;
+ }
+ 
+ .combat-log p {
+   margin: 4px 0;
+   line-height: 1.4;
+ }
+ 
+ .board-slot {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card-and-skills {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px; /* espaço entre carta e habilidades */
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px; /* distância entre inimigo e jogador */
+  margin: 40px 0;
+}
+
+.enemy-area {
+  display: flex;
+  justify-content: center;
+}
+
+.player-area {
+  display: flex;
+  justify-content: center;
+}
+
+.card-and-skills {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* espaço entre carta e skills */
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skills button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #facc15;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.card-img{
+  width: 20px;
+  height: 20px;
+}
